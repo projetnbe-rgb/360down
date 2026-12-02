@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Video Downloader | YouTube, TikTok, Facebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container" id="appContainer" data-theme="youtube">
+        
+        <!-- Platform Switcher Tabs -->
+        <div class="platform-tabs" role="tablist">
+            <button class="tab-btn active" data-platform="youtube" id="tabYoutube" role="tab" aria-selected="true" title="Télécharger depuis YouTube">
+                <svg class="tab-icon yt-icon" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>YouTube</span>
+            </button>
+
+            <button class="tab-btn" data-platform="tiktok" id="tabTiktok" role="tab" aria-selected="false" title="Télécharger depuis TikTok">
+                <svg class="tab-icon tt-icon" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+                <span>TikTok</span>
+            </button>
+
+            <button class="tab-btn" data-platform="facebook" id="tabFacebook" role="tab" aria-selected="false" title="Télécharger depuis Facebook">
+                <svg class="tab-icon fb-icon" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span>Facebook</span>
+            </button>
+        </div>
+
+        <!-- Header Branding -->
+        <div class="header">
+            <div class="brand-badge-icon" id="brandBadgeIcon">
+                <svg class="brand-icon" viewBox="0 0 24 24" id="headerBrandSvg">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </div>
+            <div class="brand-text-group">
+                <span class="brand-title" id="brandTitle">YouTube Saver</span>
+                <span class="brand-subtitle" id="brandSubtitle">Téléchargement ultra-rapide</span>
+            </div>
+            <div class="status-pill" id="statusPill">Prêt</div>
+        </div>
+
+        <!-- URL Input Area -->
+        <div class="input-group">
+            <div class="input-wrapper">
+                <svg class="input-link-icon" viewBox="0 0 24 24">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <input type="text" class="url-input" id="urlInput" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" placeholder="Collez le lien YouTube ici...">
+                <button class="clear-btn" id="clearBtn" title="Effacer l'URL" style="display: none;">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <button class="download-btn" id="startBtn" title="Lancer le téléchargement">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </button>
+        </div>
+
+        <!-- Settings Selectors -->
+        <div class="options-row">
+            <div class="select-wrapper">
+                <select id="qualitySelect">
+                    <option value="1080p">Vidéo MP4 (1080p HD)</option>
+                    <option value="720p">Vidéo MP4 (720p HD)</option>
+                    <option value="480p">Vidéo MP4 (480p)</option>
+                    <option value="360p">Vidéo MP4 (360p)</option>
+                </select>
+            </div>
+            <div class="select-wrapper">
+                <select id="formatSelect">
+                    <option value="mp4">Format : MP4</option>
+                    <option value="mp3">Audio : MP3 (320kbps)</option>
+                    <option value="webm">Format : WEBM</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls-row">
+            <button class="control-btn" id="pauseBtn" title="Pause / Reprendre">
+                <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+            <button class="control-btn danger" id="cancelBtn" title="Annuler">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <button class="control-btn" id="folderBtn" title="Ouvrir / Télécharger le fichier">
+                <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </button>
+        </div>
+
+        <!-- Video Preview Card (Adaptive for YouTube / TikTok / Facebook) -->
+        <div class="preview-card" id="previewCard">
+            <div class="thumbnail-container" id="thumbnailContainer">
+                <div class="thumbnail-placeholder" id="thumbnailPlaceholder">
+                    <div class="play-icon"></div>
+                </div>
+                <div class="duration-badge" id="durationBadge">3:32</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title" id="videoTitle">lofi hip hop radio - beats to relax/study to ☕️</div>
+                <div class="video-meta">
+                    <div class="author-avatar" id="authorAvatar"></div>
+                    <span id="videoAuthor">Lofi Girl</span>
+                </div>
+                <div class="meta-tags">
+                    <div class="watermark-badge" id="watermarkBadge">HD 1080p</div>
+                    <div class="platform-tag" id="platformTag">YouTube</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
